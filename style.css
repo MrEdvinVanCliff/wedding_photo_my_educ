@@ -200,6 +200,7 @@ img {
 
 .modal[open] {
     display: block;
+
 }
 
 .modal::backdrop {
@@ -215,8 +216,21 @@ body.modal-open {
 .modal__overlay {
     position: absolute;
     inset: 0;
-
     background-color: rgb(0 0 0 / 55%);
+    transition: background-color 400ms ease-in;
+
+}
+@starting-style {
+    .modal[open] .modal__overlay {
+        background-color: rgba(255, 255, 255, 0.55);
+    }
+}
+    
+@starting-style {
+    .modal[open] .modal__sheet {
+        transform: translateY(100%);
+        background-color: black;
+    }
 }
 
 /* Нижня панель */
@@ -240,6 +254,8 @@ body.modal-open {
     background-color: var(--modal-background);
 
     border-radius: 32px 32px 0 0;
+    transform: translateY(0%);
+    transition: transform 400ms ease-in;
 }
 
 /* Кнопка закриття */
@@ -991,9 +1007,4 @@ body.upload-preview-open { position: fixed; width: 100%; overflow: hidden; }
 #upload-preview-status { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); text-align: center; }
 
 /* Preserve Tab focus rings, suppress automatic/touch focus decoration. */
-html[data-input-modality="pointer"] button:focus,
-html[data-input-modality="pointer"] a:focus,
-html[data-input-modality="pointer"] .upload-mode__input:focus-visible + label,
-html[data-input-modality="pointer"] .anonymous-switch__input:focus-visible + .anonymous-switch__control {
-    outline: none;
-}
+
