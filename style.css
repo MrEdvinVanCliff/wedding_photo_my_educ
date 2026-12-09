@@ -181,6 +181,8 @@ img {
     width: 148px;
 }
 
+/* задній фон випливаючого вікна */
+
 .modal {
     position: fixed;
     z-index: 1000;
@@ -192,45 +194,20 @@ img {
     margin: 0;
     padding: 0;
     border: 0;
-    background: transparent;
     overflow: hidden;
-    display: none;
+    opacity: 1;
+    background-color: rgba(15, 14, 15, 0.55);
 }
 
 
-.modal[open] {
-    display: block;
 
-}
-
-.modal::backdrop {
-    background: transparent;
-}
-
-body.modal-open {
-    overflow: hidden;
-}
-
-/* Затемнення сторінки */
-
-.modal__overlay {
-    position: absolute;
-    inset: 0;
-    background-color: rgb(0 0 0 / 55%);
-    transition: background-color 400ms ease-in;
-
-}
 @starting-style {
-    .modal[open] .modal__overlay {
-        background-color: rgba(255, 255, 255, 0.55);
-    }
-}
-    
-@starting-style {
+
     .modal[open] .modal__sheet {
-        transform: translateY(100%);
         background-color: black;
+        opacity: 0;
     }
+
 }
 
 /* Нижня панель */
@@ -248,14 +225,16 @@ body.modal-open {
     overflow-y: auto;
     overscroll-behavior: contain;
 
+
     padding: 52px 24px max(32px, env(safe-area-inset-bottom));
 
     color: var(--modal-text);
     background-color: var(--modal-background);
 
     border-radius: 32px 32px 0 0;
-    transform: translateY(0%);
-    transition: transform 400ms ease-in;
+    opacity: 1;
+
+    transition: opacity 350ms ease-out;
 }
 
 /* Кнопка закриття */
