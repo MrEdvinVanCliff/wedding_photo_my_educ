@@ -183,6 +183,11 @@ img {
 
 /* задній фон випливаючого вікна */
 
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+}
+
 .modal {
     position: fixed;
     z-index: 1000;
@@ -206,6 +211,7 @@ img {
     .modal[open] .modal__sheet {
         background-color: black;
         opacity: 0;
+        transform: translateY(100%);
     }
 
 }
@@ -233,8 +239,8 @@ img {
 
     border-radius: 32px 32px 0 0;
     opacity: 1;
-
-    transition: opacity 350ms ease-out;
+    transform: translateY(0%);
+    transition: opacity 350ms ease-out, transform 350ms ease-out;
 }
 
 /* Кнопка закриття */
