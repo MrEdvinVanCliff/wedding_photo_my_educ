@@ -186,10 +186,11 @@ img {
 .modal__backdrop {
     position: absolute;
     inset: 0;
+
 }
 
 .modal {
-    position: fixed;
+    position: relative;
     z-index: 1000;
     inset: 0;
     width: 100%;
@@ -209,7 +210,6 @@ img {
 @starting-style {
 
     .modal[open] .modal__sheet {
-        background-color: black;
         opacity: 0;
         transform: translateY(100%);
     }
@@ -239,7 +239,7 @@ img {
 
     border-radius: 32px 32px 0 0;
     opacity: 1;
-    transform: translateY(0%);
+    transform: translateY(0);
     transition: opacity 350ms ease-out, transform 350ms ease-out;
 }
 
