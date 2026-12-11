@@ -190,7 +190,7 @@ img {
 }
 
 .modal {
-    position: relative;
+    position: fixed;
     z-index: 1000;
     inset: 0;
     width: 100%;
@@ -201,6 +201,7 @@ img {
     padding: 0;
     border: 0;
     overflow: hidden;
+
     opacity: 1;
     background-color: rgba(15, 14, 15, 0.55);
 }
@@ -210,7 +211,6 @@ img {
 @starting-style {
 
     .modal[open] .modal__sheet {
-        opacity: 0;
         transform: translateY(100%);
     }
 
@@ -238,9 +238,8 @@ img {
     background-color: var(--modal-background);
 
     border-radius: 32px 32px 0 0;
-    opacity: 1;
     transform: translateY(0);
-    transition: opacity 350ms ease-out, transform 350ms ease-out;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Кнопка закриття */

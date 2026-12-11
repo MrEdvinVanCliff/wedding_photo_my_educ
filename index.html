@@ -48,72 +48,72 @@
 
     <dialog class="modal" id="upload-modal" aria-labelledby="upload-modal-title">
         <div class="modal__backdrop" data-close-modal></div>
-        <div class="modal__sheet">
-            <h2 class="visually-hidden" id="upload-modal-title">Додати фотографії</h2>
-            <button class="modal__close" type="button" aria-label="Закрити вікно" data-close-modal autofocus>&times;</button>
-            <div class="modal__content">
-                <form class="upload-form" id="upload-form">
-                    <fieldset class="upload-mode">
-                        <legend class="upload-mode__legend">Режим додавання фото</legend>
-                        <input class="upload-mode__input" id="upload-mode-standard" type="radio" name="uploadMode" value="standard" checked>
-                        <label class="upload-mode__label" for="upload-mode-standard">звичайний</label>
-                        <input class="upload-mode__input" id="upload-mode-advanced" type="radio" name="uploadMode" value="advanced">
-                        <label class="upload-mode__label" for="upload-mode-advanced">розширений</label>
-                        <span class="upload-mode__indicator" aria-hidden="true"></span>
-                    </fieldset>
+            <div class="modal__sheet">
+                <h2 class="visually-hidden" id="upload-modal-title">Додати фотографії</h2>
+                <button class="modal__close" type="button" aria-label="Закрити вікно" data-close-modal autofocus>&times;</button>
+                <div class="modal__content">
+                    <form class="upload-form" id="upload-form">
+                        <fieldset class="upload-mode">
+                            <legend class="upload-mode__legend">Режим додавання фото</legend>
+                            <input class="upload-mode__input" id="upload-mode-standard" type="radio" name="uploadMode" value="standard" checked>
+                            <label class="upload-mode__label" for="upload-mode-standard">звичайний</label>
+                            <input class="upload-mode__input" id="upload-mode-advanced" type="radio" name="uploadMode" value="advanced">
+                            <label class="upload-mode__label" for="upload-mode-advanced">розширений</label>
+                            <span class="upload-mode__indicator" aria-hidden="true"></span>
+                        </fieldset>
 
-                    <div class="photo-picker">
-                        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif" multiple hidden>
-                        <div class="photo-picker__area" id="photo-picker-area">
-                            <div class="photo-picker__selection">
-                                <button class="photo-picker__placeholder" id="photo-placeholder" type="button" aria-describedby="photo-hint photo-error">
-                                    <img class="photo-picker__icon_empty" src="assets/empty_photo.webp" alt="" width="614" height="128" loading="lazy" decoding="async">
-                                    <span class="photo-picker__text_title">натисніть, щоб додати фото</span>
-                                    <span class="photo-picker__text_subtitle" id="photo-hint">виберіть до 12 фотографій</span>
-                                </button>
-                                <div class="photo-preview" id="photo-preview" aria-label="Вибрані фотографії"></div>
-                                <div class="photo__count" id="photo-count" role="status" aria-live="polite" hidden></div>
+                        <div class="photo-picker">
+                            <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif" multiple hidden>
+                            <div class="photo-picker__area" id="photo-picker-area">
+                                <div class="photo-picker__selection">
+                                    <button class="photo-picker__placeholder" id="photo-placeholder" type="button" aria-describedby="photo-hint photo-error">
+                                        <img class="photo-picker__icon_empty" src="assets/empty_photo.webp" alt="" width="614" height="128" loading="lazy" decoding="async">
+                                        <span class="photo-picker__text_title">натисніть, щоб додати фото</span>
+                                        <span class="photo-picker__text_subtitle" id="photo-hint">виберіть до 12 фотографій</span>
+                                    </button>
+                                    <div class="photo-preview" id="photo-preview" aria-label="Вибрані фотографії"></div>
+                                    <div class="photo__count" id="photo-count" role="status" aria-live="polite" hidden></div>
+                                </div>
+                                <fieldset class="photo-styles" id="photo-styles" hidden disabled>
+                                    <legend class="upload-mode__legend">Стиль фото</legend>
+                                    <input class="upload-mode__input" id="style-mafia" type="radio" name="photoStyle" value="mafia" checked>
+                                    <label class="photo-styles__label" for="style-mafia">Wedding Mafia</label>
+                                    <input class="upload-mode__input" id="style-cartoon" type="radio" name="photoStyle" value="cartoon">
+                                    <label class="photo-styles__label" for="style-cartoon">мультвесілля</label>
+                                    <input class="upload-mode__input" id="style-royal" type="radio" name="photoStyle" value="royal">
+                                    <label class="photo-styles__label" for="style-royal">корони &amp; келихи</label>
+                                    <input class="upload-mode__input" id="style-disco" type="radio" name="photoStyle" value="disco">
+                                    <label class="photo-styles__label" for="style-disco">диско 80-х</label>
+                                    <span class="photo-styles__indicator" aria-hidden="true"></span>
+                                </fieldset>
                             </div>
-                            <fieldset class="photo-styles" id="photo-styles" hidden disabled>
-                                <legend class="upload-mode__legend">Стиль фото</legend>
-                                <input class="upload-mode__input" id="style-mafia" type="radio" name="photoStyle" value="mafia" checked>
-                                <label class="photo-styles__label" for="style-mafia">Wedding Mafia</label>
-                                <input class="upload-mode__input" id="style-cartoon" type="radio" name="photoStyle" value="cartoon">
-                                <label class="photo-styles__label" for="style-cartoon">мультвесілля</label>
-                                <input class="upload-mode__input" id="style-royal" type="radio" name="photoStyle" value="royal">
-                                <label class="photo-styles__label" for="style-royal">корони &amp; келихи</label>
-                                <input class="upload-mode__input" id="style-disco" type="radio" name="photoStyle" value="disco">
-                                <label class="photo-styles__label" for="style-disco">диско 80-х</label>
-                                <span class="photo-styles__indicator" aria-hidden="true"></span>
-                            </fieldset>
+                            <p class="photo-error" id="photo-error" role="alert" aria-atomic="true"></p>
                         </div>
-                        <p class="photo-error" id="photo-error" role="alert" aria-atomic="true"></p>
-                    </div>
 
-                    <label class="anonymous-switch">
-                        <input class="anonymous-switch__input" id="anonymous-checkbox" name="anonymous" type="checkbox">
-                        <span class="anonymous-switch__control" aria-hidden="true"></span>
-                        <span class="anonymous-switch__text">Додати анонімно</span>
-                    </label>
-                    <div class="upload-form__field" id="name-field">
-                        <label class="visually-hidden" for="guest-name">Ваше ім’я</label>
-                        <input class="upload-form__input" id="guest-name" name="guestName" type="text"
-                            placeholder="Введіть ваше ім’я" autocomplete="name" maxlength="100">
-                    </div>
+                        <label class="anonymous-switch">
+                            <input class="anonymous-switch__input" id="anonymous-checkbox" name="anonymous" type="checkbox">
+                            <span class="anonymous-switch__control" aria-hidden="true"></span>
+                            <span class="anonymous-switch__text">Додати анонімно</span>
+                        </label>
+                        <div class="upload-form__field" id="name-field">
+                            <label class="visually-hidden" for="guest-name">Ваше ім’я</label>
+                            <input class="upload-form__input" id="guest-name" name="guestName" type="text"
+                                placeholder="Введіть ваше ім’я" autocomplete="name" maxlength="100">
+                        </div>
 
-                    <div class="upload-form__field">
-                        <label class="visually-hidden" for="guest-comment">Короткий коментар</label>
-                        <input class="upload-form__input" id="guest-comment" name="comment" type="text"
-                            placeholder="Введіть коментар (не обов'язково)" maxlength="280">
-                    </div>
-                    <p class="upload-form__notice" id="style-notice" hidden>Оберіть стиль і натисніть «обробити». Фото буде передано OpenAI. Перевірте результат у прев’ю, потім завантажте його в альбом.</p>
+                        <div class="upload-form__field">
+                            <label class="visually-hidden" for="guest-comment">Короткий коментар</label>
+                            <input class="upload-form__input" id="guest-comment" name="comment" type="text"
+                                placeholder="Введіть коментар (не обов'язково)" maxlength="280">
+                        </div>
+                        <p class="upload-form__notice" id="style-notice" hidden>Оберіть стиль і натисніть «обробити». Фото буде передано OpenAI. Перевірте результат у прев’ю, потім завантажте його в альбом.</p>
 
-                    <button class="upload-form__submit" id="process-photo" type="button" hidden>обробити</button>
-                    <button class="upload-form__submit" type="submit">завантажити</button>
-                    <p class="upload-form__status" id="upload-status" role="status" aria-live="polite" aria-atomic="true"></p>
-                </form>
+                        <button class="upload-form__submit" id="process-photo" type="button" hidden>обробити</button>
+                        <button class="upload-form__submit" type="submit">завантажити</button>
+                        <p class="upload-form__status" id="upload-status" role="status" aria-live="polite" aria-atomic="true"></p>
+                    </form>
+                </div>
             </div>
-        </div>
     </dialog>
     <dialog class="upload-preview-dialog" id="upload-preview-dialog" aria-label="Перегляд вибраного фото">
         <button class="upload-preview-dialog__close" type="button" aria-label="Закрити перегляд" autofocus>×</button>
